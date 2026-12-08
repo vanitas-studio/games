@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <link rel="icon" href="data:," />
-<title>沉眠长阶 · 深海对决</title>
+<title>Stairs of Slumber</title>
 <script>/* GSAP 3 core (embedded, standard free license) */
 /*!
  * GSAP 3.15.1
@@ -25,7 +25,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&family=Noto+Sans+SC:wght@400;500;700&family=Long+Cang&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Noto+Serif+SC:wght@600;900&family=Noto+Sans+SC:wght@400;500;700&family=Long+Cang&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#020c08; --bg2:#06231a; --panel:#07271e; --panel2:#0a2f24; --panel3:#0f3d2d;
@@ -88,7 +88,8 @@ h1,h2,.serif{font-family:"Noto Serif SC",serif}
 #scr-start{overflow-y:auto}
 .hero{text-align:center;padding:14px 16px 4px}
 .hero-eye{width:104px;height:64px;margin:4px auto 0;opacity:.9}
-.hero h1{font-size:clamp(38px,6vw,62px);margin:6px 0 2px;font-weight:900;letter-spacing:.12em;background:linear-gradient(180deg,#f7ecc4,var(--accent2) 52%,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1{font-family:"Cinzel","Noto Serif SC",serif;font-size:clamp(27px,8.4vw,54px);margin:8px 0 2px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;line-height:1.22;background:linear-gradient(180deg,#f7ecc4,var(--accent2) 52%,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub-cn{font-family:"Noto Serif SC",serif;font-size:13px;font-weight:600;letter-spacing:.55em;text-indent:.55em;color:var(--ink-dim);margin:4px 0 0}
 .hero .sub{color:var(--ink-dim);font-size:14px;line-height:1.85;max-width:640px;margin:8px auto}
 .hero .warn{font-family:"Long Cang",cursive;font-size:18px;color:var(--red);letter-spacing:.3em;transform:rotate(-1.2deg)}
 .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:16px 0 20px}
@@ -507,7 +508,8 @@ body.perf-smooth #sea-particles{display:none}
         <circle cx="100" cy="55" r="9" fill="#020c08"/>
         <circle cx="107" cy="47" r="4" fill="#ffffff" opacity=".9"/>
       </svg>
-      <h1>沉眠长阶</h1>
+      <h1>Stairs of Slumber</h1>
+      <div class="hero-sub-cn">沉眠长阶</div>
       <div class="meta-note" id="meta-note"></div>
       <div style="margin-top:18px;display:flex;gap:10px;justify-content:center;align-items:center">
         <button class="btn-main" id="btn-start" type="button">开始</button>
