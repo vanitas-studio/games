@@ -914,7 +914,8 @@
     <div class="overlay hidden" id="deduceOverlay">
       <div class="card wide deduce-card">
         <div class="case-no">推 理 板 · 点 选 入 槽</div>
-        <p class="deduce-intro">点一张卡选中，再点上方对应槽位放入（先不算数）；三格放好后按「确认指认」才判定：放对的锁定，放错的这时才涨怀疑（+25）。被已获线索排除的选项会自动变灰。点已放的槽可撤回重选。</p>
+        <!-- 文案修订：原说明称放好三格后按「确认指认」才判定，与 attemptPlace() 实际逻辑不符（入槽即判定），已按实际行为改写 -->
+        <p class="deduce-intro">点一张卡选中，再点上方对应槽位放入——落槽即是判定，没有回头的一步：放对的当场锁定，放错的当场涨怀疑（+25），卡退回重选。三格皆对、且关键线索齐备，塔便自行结案。被已获线索排除的选项会自动变灰。点已放的槽可撤回重选。</p>
         <div class="slot-row" id="deduceSlots"></div>
         <div class="dim-label">卡 片 架 · 点 选</div>
         <div class="deduce-detail" id="deduceDetail" hidden>
@@ -927,7 +928,8 @@
           <div class="fear-bar"><i id="deduceFearBar"></i></div>
           <div class="btn-row">
             <button class="ghost-btn" id="btnDeduceBack">先回案卷</button>
-            <button class="big-btn" id="btnDeduceConfirm" disabled>确认指认</button>
+            <!-- 「确认指认」无任何 JS 引用、永远 disabled，判定实为入槽即行（见 attemptPlace），故隐藏此摆设按钮，节点保留 -->
+            <button class="big-btn" id="btnDeduceConfirm" disabled hidden>确认指认</button>
             <span class="slot-status" id="deduceStatus">已入槽 0 / 3</span>
           </div>
         </div>
@@ -14114,15 +14116,19 @@ var STORYBOARDS = [{"nightId":"case-01-paper-bride","steps":[{"beat":"承接","f
       }
       function wire() {
         on('btnLevelsBack', 'click', function () { hideOverlay('levelsOverlay'); if (!state.started) showOverlay('menuOverlay'); onOverlayClosed(); });
-        on('btnLevels', 'click', function () { renderLevels(); showOverlay('levelsOverlay'); });
+        /* 原 btnLevels id 已不存在，死绑定改绑现行按钮 #btnJournalLevels（先关案卷再开选夜） */
+        on('btnJournalLevels', 'click', function () { hideOverlay('journalOverlay'); renderLevels(); showOverlay('levelsOverlay'); });
         on('btnJournal', 'click', function () { cuoweiCnPlay('paper'); var bb = $('btnJournalBgm'); if (bb) bb.textContent = state.bgmOn ? '乐 · 开' : '乐 · 关'; renderJournal(); showOverlay('journalOverlay'); });
         on('btnBag', 'click', openBag);
         on('btnBagClose', 'click', closeBag);
         on('btnBagBackExplore', 'click', closeBag);
         on('btnJournalClose', 'click', function () { hideOverlay('journalOverlay'); onOverlayClosed(); });
-        on('btnLog', 'click', function () { renderLog(); showOverlay('logOverlay'); });
+        /* 原 btnLog id 已不存在，死绑定改绑现行按钮 #btnLogLink/#btnJournalLog */
+        on('btnLogLink', 'click', function () { renderLog(); showOverlay('logOverlay'); });
+        on('btnJournalLog', 'click', function () { renderLog(); showOverlay('logOverlay'); });
         on('btnLogClose', 'click', function () { hideOverlay('logOverlay'); onOverlayClosed(); });
-        on('btnReset', 'click', function () { if (state.started) { showToast('本夜重开——线索、道具、盘问进度清空。', 2400); restartNight(); } });
+        /* 原 btnReset id 已不存在，死绑定改绑现行按钮 #btnJournalReset（先关案卷再重开，toast 与原处理一致） */
+        on('btnJournalReset', 'click', function () { hideOverlay('journalOverlay'); if (state.started) { showToast('本夜重开——线索、道具、盘问进度清空。', 2400); restartNight(); } });
         on('btnSound', 'click', function () {
           state.sound = !state.sound;
           $('soundGlyph').textContent = state.sound ? '声' : '静';
@@ -14159,8 +14165,13 @@ var STORYBOARDS = [{"nightId":"case-01-paper-bride","steps":[{"beat":"承接","f
           showSequence([{ speaker: t.speaker, body: t.body }], null, 'dlg-' + next);
           updateActionButtons();
         });
-        on('btnQuestion', 'click', function () { hideOverlay('journalOverlay'); openQuestioning(); });
-        on('btnDeduce', 'click', openDeduce);
+        /* v3.2 改版后入口 id 变更，旧 id（btnQuestion/btnDeduce/btnLog/btnLevels/btnReset）已不存在，改绑现行按钮 */
+        on('btnStage', 'click', function () {
+          var mode = this.getAttribute('data-mode');
+          if (mode === 'question') openQuestioning();
+          else if (mode === 'deduce') openDeduce();
+        });
+        on('btnJournalDeduce', 'click', function () { hideOverlay('journalOverlay'); openDeduce(); });
         on('btnQuestionBack', 'click', function () {
           hideOverlay('questionOverlay');
           if (state.flow && state.flow.state === 'questioning') flowSend('END_QUESTIONING');
