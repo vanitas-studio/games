@@ -138,7 +138,7 @@
   .banner{position:absolute;top:118px;left:50%;transform:translateX(-50%);background:rgba(10,14,30,.92);border:2px solid var(--gold);color:#ffe9a8;font-weight:800;font-size:14px;padding:7px 16px;border-radius:999px;z-index:4;pointer-events:none;opacity:0;transition:opacity .25s;white-space:nowrap;max-width:94%;overflow:hidden;text-overflow:ellipsis}
   .banner.show{opacity:1}
   /* Story: Lumi bubble (top-center, never blocks the touch controls) */
-  .story-bubble{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:max-content;max-width:min(620px,92%);background:linear-gradient(180deg,rgba(18,24,52,.96),rgba(10,14,30,.96));border:2px solid var(--gold);border-radius:14px;padding:9px 16px 8px;color:#eef1ff;z-index:6;box-shadow:0 8px 24px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .25s;text-align:left}
+  .story-bubble{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);width:max-content;max-width:min(620px,92%);background:linear-gradient(180deg,rgba(18,24,52,.96),rgba(10,14,30,.96));border:2px solid var(--gold);border-radius:14px;padding:9px 16px 8px;color:#eef1ff;z-index:6;box-shadow:0 8px 24px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .25s;text-align:left}
   .story-bubble.show{opacity:1}
   .story-bubble.clickable{pointer-events:auto;cursor:pointer}
   .story-bubble .sb-name{font-size:11.5px;font-weight:800;color:var(--gold);letter-spacing:.12em;margin-bottom:2px}
@@ -339,6 +339,7 @@
     .seed-box{margin-bottom:6px;padding:8px 10px}
   }
   /* v6: cinematic letterbox intro */
+  #transCanvas{position:fixed;inset:0;z-index:65;pointer-events:none;display:none}
   .cine{position:fixed;inset:0;background:#000;z-index:80;display:flex;align-items:center;justify-content:center;opacity:1;transition:opacity .8s ease;cursor:pointer}
   .cine.hidden{display:none}
   .cine.fadeout{opacity:0;pointer-events:none}
@@ -404,7 +405,7 @@ body.is-touch .pc-only{display:none!important}
       <div class="hp-line"><span class="hp-ic">❤️</span><div class="bar hp"><i id="hpBar" style="width:100%"></i><div class="bar-text" id="hpText">100 / 100</div></div><span class="lv-txt" id="lvText">Lv.1</span></div>
       <div class="bar xp thin"><i id="xpBar" style="width:0%"></i></div>
     </div>
-    <div class="hud-mid"><span class="stg">第 <span id="stageText">1</span> 关 · <span id="themeText">翠绿森林</span></span> · 🪙 <span class="gold" id="coinText">0</span> · ⚔ <span id="atkText">12</span> · 🌱 <span id="seedText" style="font-size:11px;color:#9fe8b0"></span></div>
+    <div class="hud-mid"><span class="stg">第 <span id="stageText">1</span> 关 · <span id="themeText">翠绿森林</span></span> · 🪙 <span class="gold" id="coinText">0</span> · ⚔ <span id="atkText">12</span></div>
     <div class="hud-right"><button class="hbtn" id="skillBtn" type="button" title="角色技能（键盘 L）">✦</button><button class="hbtn" id="soundBtn" type="button" title="音效开 / 关">🔊</button><button class="hbtn" id="musicBtn" type="button" title="音乐开 / 关（ZzFXM 背景音乐）">🎵</button><button class="hbtn" id="statsBtn" type="button" title="属性（双武器与特殊装备都在这里看）">📊</button><button class="hbtn" id="memBtn" type="button" title="星尘记忆碎片（收集图鉴）">✦</button><button class="hbtn save-hot" id="saveBtn" type="button" title="存档（打开存档面板，槽位存 / 读 / 删都在里面）">💾</button><button class="hbtn" id="pauseBtn" type="button" title="暂停">⏸</button></div>
   </div>
   <div class="buffs" id="buffRow"></div>
@@ -415,6 +416,7 @@ body.is-touch .pc-only{display:none!important}
     <canvas id="game" width="960" height="540"></canvas>
     <div id="fxLayer" aria-hidden="true"></div>
     <div class="banner" id="banner"></div>
+    <canvas id="transCanvas"></canvas>
     <div class="cine hidden" id="cineOverlay"><div class="cine-bar top"></div><div class="cine-text" id="cineText"><div class="cine-name">✦ 引星者 · 露米</div><span id="cineLine"></span></div><div class="cine-bar bot"></div><div class="cine-hint">点击推进 ▸</div><button class="cine-skip" id="cineSkipBtn" type="button">跳过 ▸▸</button></div>
     <div class="story-bubble" id="storyBubble"><div class="sb-name" id="storyBubbleName">✦ 引星者 · 露米</div><div class="sb-text" id="storyBubbleText"></div><div class="sb-foot"><span>点击气泡继续 ▸</span><button class="sb-skip" id="storySkipBtn" type="button">跳过 ▸▸</button></div></div>
     <div class="ctl-hint" id="ctlHint">◀ ▶ 移动 · 右边按钮：⬆ 跳 / ⚔ 攻击 · 💨 冲刺 · 🔀 换武器 · ✦ 技能</div>
@@ -463,7 +465,7 @@ body.is-touch .pc-only{display:none!important}
         <div class="mode-cards" id="modeCards">
           <button type="button" class="mode-card" data-mode="normal"><div class="mn">🗡️ 普通模式</div><div class="md">标准巡星之旅：点开始即带存档（三槽位 + 过关自动存档），死亡保留等级。第 1 关固定，其后随机生成。</div></button>
           <button type="button" class="mode-card" data-mode="endless"><div class="mn">♾️ 无限模式</div><div class="md">关卡无尽推进，高星武器与稀有道具掉落权重提升。<b>不可存档</b>，一局到底。</div></button>
-          <button type="button" class="mode-card" data-mode="nightmare"><div class="mn">🌙 噩梦模式</div><div class="md">全程夜幕战场，没有小怪，每关直接战 Boss（12 位轮转、难度递增）；掉落武器全六星、特殊装备概率大幅提升。<b>不可存档</b>。</div></button>
+          <button type="button" class="mode-card" data-mode="nightmare"><div class="mn">🌙 噩梦模式</div><div class="md">全程夜幕战场，没有小怪，每关直接战 Boss（17 位轮转、难度递增）；掉落武器全六星、特殊装备概率大幅提升。<b>不可存档</b>。</div></button>
         </div>
         <div class="wizard-nav"><button class="btn ghost" id="modeBackBtn" type="button">← 返回主界面</button><button class="btn btn-next" id="modeNext1Btn" type="button">下一步 · 选巡星者 →</button></div>
       </div>
@@ -485,7 +487,7 @@ body.is-touch .pc-only{display:none!important}
         <h2 class="up-title">🚀 启程</h2>
         <div class="up-sub">确认无误就点「开始」；不填种子 = 按所选模式随机开局</div>
         <div class="summary-bar" id="modeSummary">—</div>
-        <div class="seed-box"><div class="seed-row"><input id="seedInput" type="text" maxlength="64" placeholder="🌱 输入种子（任意文字 / 数字），同种子 = 同一局" autocomplete="off"/><button class="mini-btn gold" id="seedStartBtn" type="button">🌱 用这个种子开局</button><button class="mini-btn" id="dailyBtn" type="button">📅 每日挑战</button></div><div class="seed-info">种子 / 每日挑战按<b>普通模式</b>开局 · 当前种子：<b id="curSeedTxt">—</b> <button class="mini-btn" id="copySeedBtn" type="button" style="min-height:30px;padding:2px 10px">复制种子</button> <span id="dailySeedTxt"></span></div></div>
+        
         <button class="btn btn-hero" id="modeStartBtn" type="button" style="margin:4px auto 10px">▶ 开始</button>
         <div class="wizard-nav"><button class="btn ghost" id="modePrev3Btn" type="button">← 上一步</button><button class="btn ghost" id="modeBackBtn3" type="button">返回主界面</button></div>
       </div>
@@ -512,7 +514,7 @@ body.is-touch .pc-only{display:none!important}
           <li><b>🎮 按键位置自由拖</b>——按键设置里点「调整位置」，现在<b>每个按钮都能单独拖</b>到顺手的地方（移动/跳/攻击/冲刺/换武器/技能），逐个保存。</li>
           <li><b>👆 点空白处返回</b>——属性、存档、按键设置、故事、记忆、暂停、商店等面板，点面板外的空白区域即可关闭返回，不用再找返回键。</li>
           <li><b>🎬 黑幕开场</b>——首次进入游戏的剧情改为黑幕渐变演出（可跳过）；台词与只播一次的规则不变。</li>
-          <li><b>🎭 三大模式</b>——<b>普通模式</b>：点「开始游戏」即带存档（三槽位 + 过关自动存）；<b>♾️ 无限模式</b>：关卡无尽推进、高星武器掉落权重提升，<b>不可存档</b>；<b>🌙 噩梦模式</b>：夜幕战场、没有小怪、<b>每关直接战 Boss</b>（12 位轮转），掉落武器<b>全六星</b>、特殊装备概率大幅提升，<b>不可存档</b>。</li>
+          <li><b>🎭 三大模式</b>——<b>普通模式</b>：点「开始游戏」即带存档（三槽位 + 过关自动存）；<b>♾️ 无限模式</b>：关卡无尽推进、高星武器掉落权重提升，<b>不可存档</b>；<b>🌙 噩梦模式</b>：夜幕战场、没有小怪、<b>每关直接战 Boss</b>（17 位轮转），掉落武器<b>全六星</b>、特殊装备概率大幅提升，<b>不可存档</b>。</li>
           <li style="color:#9aa3c7">版本沿革：v1.4 开始问题修复与公告栏 · v1.5 武器新图全量上线 · 本版 v1.6 大更新（内容如上）。</li>
         <li>🎨 <b>新图实装：</b>99 件武器图集与四名新角色专属精灵图已上线；挥砍弧光、箭矢与法术弹按设计表逐把变色变型（樱花小太刀是粉色花瓣弧）。</li>
         </ul>
@@ -623,6 +625,8 @@ body.is-touch .pc-only{display:none!important}
         <p style="font-size:12.5px;color:#c7cdf0;line-height:1.6;margin:8px 0 4px">位置：点「调整位置」后，<b>每一个按钮都能单独拖动</b>（左 / 右 / 跳 / 攻击 / 冲刺 / 换武器 / 技能），拖到顺手的地方再点「完成并保存」，逐个保存、重进保持。旧版的整簇位置会自动迁移。</p>
         <div class="btn-row" style="justify-content:flex-start"><button class="btn ghost" id="touchDragBtn" type="button">✥ 调整位置（逐个拖动按钮）</button><button class="btn ghost" id="touchPosResetBtn" type="button">↩ 恢复默认位置</button></div>
       </div>
+      <div class="shop-sec">🎞️ 转场模式</div><div class="set-card"><div class="set-line"><label>简洁模式</label><button class="mini-btn gold" id="transToggleBtn" type="button">🎞️ 转场简洁模式：关</button><span style="font-size:12px;color:#c7cdf0">过关转场统一走黑幕揭幕（樱花 / 雪原 / 天空等亮场景走白幕）；开后时长更短。</span></div></div>
+      <div class="shop-sec">📳 打击反馈（微颤 + 震动）</div><div class="set-card"><div class="set-line"><label>反馈开关</label><button class="mini-btn gold" id="fbToggleBtn" type="button">📳 打击反馈：开</button><span style="font-size:12px;color:#c7cdf0">命中/暴击/击杀时画面微颤、手机轻震；关掉后全部停用。系统开启「减少动态效果」时默认关。</span></div></div>
       <div class="shop-sec">🎬 界面动画（GSAP · 仅菜单/UI）</div><div class="set-card"><div class="set-line"><label>动画开关</label><button class="mini-btn gold" id="animToggleBtn" type="button">🎬 界面动画：开</button><span style="font-size:12px;color:#c7cdf0">关掉后所有面板/数字动画停用，功能不受影响；系统开启「减少动态效果」时默认关。</span></div></div>
       <div class="btn-row" style="margin-top:12px"><button class="btn" id="keySettingsCloseBtn" type="button">完成 · 返回</button></div>
     </div>
