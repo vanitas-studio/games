@@ -40,7 +40,7 @@
       })();
     </script>
     <link rel="icon" href="data:," />
-    <title>第七夜</title>
+    <title>纸塔·无名牌位</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -316,7 +316,7 @@
         text-align: center; max-height: calc(100dvh - 1.6rem); overflow-y: auto; color: var(--ink);
       }
       .card.wide { max-width: 34rem; }
-      .card h1 { font-family: "Noto Serif SC", serif; font-weight: 900; font-size: var(--fs-display); margin: 0 0 .25rem; letter-spacing: .12em; }
+      .card h1 { font-family: "Noto Serif SC", serif; font-weight: 900; font-size: var(--fs-display); margin: 0 0 .25rem; letter-spacing: .08em; white-space: nowrap; }
       .card h1 .red { color: var(--blood); }
       .card h2 { font-family: "Noto Serif SC", serif; font-weight: 900; font-size: var(--fs-t1); margin: 0 0 .4rem; letter-spacing: .06em; }
       .card p { color: var(--ink-dim); font-size: var(--fs-t2); line-height: 1.7; margin: .4rem 0; }
@@ -817,8 +817,8 @@
     <!-- 开始界面：入口即选夜列表（点条目与选夜格共用同一进入路径，无独立「进入纸塔」按钮） -->
     <div class="overlay" id="menuOverlay">
       <div class="card">
-        <div class="case-no">第 七 夜</div>
-        <h1>第七<span class="red">夜</span></h1>
+        <div class="case-no">纸 塔</div>
+        <h1>纸塔·无名<span class="red">牌位</span></h1>
         <p>雾气笼罩的旧县城，一座供着无名牌位的七层纸塔。你是纸扎铺的夜班学徒，每夜替一位死者补完他死那晚没走完的流程——查清死因，把名字写回牌位，天亮前送他上路。六夜过后，第七夜，塔里多出一块写着你名字的牌位。</p>
         <p style="color:var(--ink);font-size:.84rem;margin-top:.2rem">点一夜，直接进去。</p>
         <div class="menu-level-list" id="menuLevelList"></div>
@@ -830,14 +830,14 @@
           <b>断</b>——把卡片拖进推理板的人物 / 手法 / 动机三槽。<span class="b">指认错了，怀疑与惊惧都会涨；怀疑满 100，这一夜从头来过。</span><br />
           规矩只有一条：<span class="b">纸人，不要点睛。</span>
         </div>
-        <p style="font-size:.7rem;color:var(--ink-dim);letter-spacing:.14em;margin-top:.9rem">第七夜 · 第三版 v3.3（六夜写实图 · 全局音乐）</p>
+        <p style="font-size:.7rem;color:var(--ink-dim);letter-spacing:.14em;margin-top:.9rem">纸塔·无名牌位 · 第三版 v3.3（六夜写实图 · 全局音乐）</p>
       </div>
     </div>
 
     <!-- 选夜 -->
     <div class="overlay hidden" id="levelsOverlay">
       <div class="card">
-        <h2>第七夜</h2>
+        <h2>纸塔·无名牌位</h2>
         <p>越往上，死者越不肯安静。</p>
         <div class="level-grid" id="levelGrid"></div>
         <button class="ghost-btn" id="btnLevelsBack">返回</button>
